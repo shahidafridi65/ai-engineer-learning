@@ -212,9 +212,8 @@ This helps explain why long sequences and high concurrency can create significan
 
 ## Production Scenario — High-Concurrency LLM System
 
-> ### Question: How would you optimize KV Cache in a high-concurrency LLM system?
+### Question: How would you optimize KV Cache in a high-concurrency LLM system?
 
-``` python
 "With 500 concurrent users, each active request maintains its own KV Cache, and longer conversations increase memory consumption. This can eventually create GPU memory pressure and cause out-of-memory errors.
 
 I would first manage context length and remove unnecessary conversation history. Then I would consider quantization to reduce cache storage and PagedAttention for efficient memory allocation. If the model architecture supports it, GQA can further reduce KV Cache requirements.
@@ -222,4 +221,3 @@ I would first manage context length and remove unnecessary conversation history.
 I would also use memory-aware scheduling to control concurrency and monitor GPU memory, KV Cache utilization, allocation failures, and inference latency.
 
 My goal would be to maximize concurrency and throughput while keeping memory consumption and response latency under control."
-```
