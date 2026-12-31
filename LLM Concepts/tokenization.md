@@ -122,3 +122,28 @@ The process works in three main stages:
   **Ultimately, I would prioritize language understanding and response quality over token efficiency alone.**
 
 ---
+
+### Q4. Engineering: How does tokenization affect inference cost?
+
+- **Answer:**
+
+  "Tokenization determines how much text becomes tokens. Since LLM APIs charge based on token usage, more tokens mean higher costs and more context consumption. So, I optimize prompts and avoid sending unnecessary information."
+
+---
+
+### Q5. Architecture: How would you manage token limits in a RAG application?
+
+- **Answer:**
+
+  "I wouldn't send all retrieved documents to the LLM. I would retrieve relevant chunks, rerank them, and select only the most useful ones based on the token budget. I would also reserve space for instructions, conversation history, and the response."
+
+---
+
+### Q6. Advanced: What happens if a tokenizer and model vocabulary are incompatible?
+
+- **Answer:**
+
+  "An LLM depends on its tokenizer to convert text into the correct token IDs. If the tokenizer is incompatible, the model may receive IDs that don't match its learned embeddings, resulting in poor or incorrect outputs. That's why I always use the tokenizer designed for that model."
+
+---
+
