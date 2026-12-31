@@ -81,45 +81,44 @@ The process works in three main stages:
 
 ### Q1. Why do two different LLMs produce different token counts for the same sentence? Does fewer tokens mean a better tokenizer?
 
-> **Answer**
->
-> Different LLMs produce different token counts because they use different tokenizers, vocabularies, and merging strategies. So, one tokenizer might represent an entire word as a single token, while another splits it into multiple subword tokens.
->
-> Fewer tokens can reduce API costs and context-window usage, but it doesn't necessarily mean a better tokenizer.
->
-> **A good tokenizer should balance token efficiency, language coverage, and overall model performance.**
+**Answer**
+
+Different LLMs produce different token counts because they use different tokenizers, vocabularies, and merging strategies. So, one tokenizer might represent an entire word as a single token, while another splits it into multiple subword tokens.
+
+Fewer tokens can reduce API costs and context-window usage, but it doesn't necessarily mean a better tokenizer.
+
+**A good tokenizer should balance token efficiency, language coverage, and overall model performance.**
 
 ---
 
 ### Q2. Your tokenizer performs well in English but produces more tokens for Telugu and Arabic. What production problems could this create, and how would you improve it?
 
-> **Answer**
->
-> If a tokenizer performs well in English but generates more tokens for Telugu and Arabic, it indicates poor multilingual token efficiency.
->
-> In production, this can lead to higher API costs, increased latency, context-window pressure, and potential input truncation.
->
-> To improve it, I would first benchmark token efficiency across supported languages. Then, I would evaluate multilingual tokenizers based on token efficiency, language understanding, cost, and latency.
->
-> If necessary, I would consider improving or retraining the tokenizer, while accounting for the model's retraining requirements.
->
-> My goal would be to achieve consistent multilingual performance without compromising accuracy or operational efficiency.
+**Answer**
+
+If a tokenizer performs well in English but generates more tokens for Telugu and Arabic, it indicates poor multilingual token efficiency.
+
+In production, this can lead to higher API costs, increased latency, context-window pressure, and potential input truncation.
+
+To improve it, I would first benchmark token efficiency across supported languages. Then, I would evaluate multilingual tokenizers based on token efficiency, language understanding, cost, and latency.
+
+If necessary, I would consider improving or retraining the tokenizer, while accounting for the model's retraining requirements.
+
+My goal would be to achieve consistent multilingual performance without compromising accuracy or operational efficiency.
 
 ---
 
 ### Q3. Model A uses fewer tokens but performs poorly in Telugu. Model B uses more tokens but understands Telugu much better. Which would you choose, and how would you justify your decision?
 
-> **Answer**
->
-> I would choose **Model B** because understanding the user's language correctly is more important than simply minimizing token usage.
->
-> Although Model B consumes more tokens, its better Telugu understanding can provide more accurate responses and a better user experience.
->
-> However, I would compare both models based on accuracy, latency, and overall cost before making the final decision.
->
-> If Model B delivers better quality at an acceptable operational cost, I would choose it.
->
-> **Ultimately, I would prioritize language understanding and response quality over token efficiency alone.**
+**Answer**
+
+I would choose **Model B** because understanding the user's language correctly is more important than simply minimizing token usage.
+
+Although Model B consumes more tokens, its better Telugu understanding can provide more accurate responses and a better user experience.
+
+However, I would compare both models based on accuracy, latency, and overall cost before making the final decision.
+
+If Model B delivers better quality at an acceptable operational cost, I would choose it.
+
+**Ultimately, I would prioritize language understanding and response quality over token efficiency alone.**
 
 ---
-
